@@ -1,0 +1,169 @@
+<Window x:Class="Glider.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Glider Settings"
+        Width="700" Height="520"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="170" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <ListBox x:Name="Sidebar"
+             Background="{StaticResource SurfaceSunkenBrush}"
+             BorderBrush="{StaticResource HairlineBrush}"
+             BorderThickness="0,0,1,0"
+             Padding="8"
+             SelectionChanged="OnSidebarChanged">
+      <ListBoxItem Content="General" IsSelected="True" />
+      <ListBoxItem Content="Privacy &amp; Capture" />
+      <ListBoxItem Content="Models" />
+      <ListBoxItem Content="Microphone" />
+      <ListBoxItem Content="API Keys" />
+      <ListBoxItem Content="Safety" />
+      <ListBoxItem Content="Shortcuts" />
+      <ListBoxItem Content="About" />
+    </ListBox>
+
+    <Grid Grid.Column="1" Margin="22,18">
+      <!-- 0: General -->
+      <StackPanel x:Name="PaneGeneral">
+        <TextBlock Text="General" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <CheckBox x:Name="ShowCompanionChk" Content="Show the Glider companion cursor" IsChecked="True" Margin="0,0,0,8" Checked="OnGeneralChanged" Unchecked="OnGeneralChanged" />
+        <CheckBox x:Name="FollowCursorChk" Content="Follow my cursor when idle" IsChecked="True" Margin="0,0,0,8" Checked="OnGeneralChanged" Unchecked="OnGeneralChanged" />
+        <CheckBox x:Name="ReducedMotionChk" Content="Reduce companion motion" IsChecked="False" Margin="0,0,0,8" Checked="OnGeneralChanged" Unchecked="OnGeneralChanged" />
+        <CheckBox x:Name="ShowPillChk" Content="Show floating Glider pill at bottom of screen" IsChecked="True" Margin="0,0,0,14" Checked="OnPillPrefChanged" Unchecked="OnPillPrefChanged" />
+        <Button Content="Preview 7 Companion States…" HorizontalAlignment="Left" Click="OnOpenStates" />
+      </StackPanel>
+
+      <!-- 1: Privacy & Capture -->
+      <StackPanel x:Name="PanePrivacy" Visibility="Collapsed">
+        <TextBlock Text="Privacy &amp; Capture" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <TextBlock Text="Capture Scope (Privacy-First Default: Private Target App for Background mode)" Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" Margin="0,0,0,10" />
+        <RadioButton x:Name="ScopePrivateRadio" Content="Private target app (only its windows; black outside)" GroupName="Scope" Margin="0,0,0,6" Checked="OnApplySessionClick" />
+        <RadioButton x:Name="ScopeScreenRadio" Content="Full primary display (requires explicit disclosure)" GroupName="Scope" IsChecked="True" Margin="0,0,0,12" Checked="OnApplySessionClick" />
+
+        <TextBlock Text="Target App Executable (e.g. notepad.exe)" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+          <ComboBox x:Name="TargetAppCombo" Width="280" IsEditable="True" />
+          <Button Content="Refresh Windows" Margin="8,0,0,0" Click="OnRefreshWindows" />
+          <Button Content="Apply" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Click="OnApplySessionClick" />
+        </StackPanel>
+        <TextBlock Text="Glider companion overlay uses WDA_EXCLUDEFROMCAPTURE and UIA excludes &amp; masks password fields." FontSize="11" Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <!-- 2: Models -->
+      <StackPanel x:Name="PaneModels" Visibility="Collapsed">
+        <TextBlock Text="Models" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <TextBlock Text="Planner Provider (passed to local Glider brain):" Foreground="{StaticResource Ink2Brush}" Margin="0,0,0,8" />
+        <ComboBox x:Name="ProviderCombo" Width="360" HorizontalAlignment="Left" Margin="0,0,0,12" />
+        <TextBlock Text="Speech-to-Text (Voice Input):" Foreground="{StaticResource Ink2Brush}" Margin="0,0,0,6" />
+        <ComboBox x:Name="SttCombo" Width="360" HorizontalAlignment="Left" Margin="0,0,0,12" SelectionChanged="OnApplySessionClick" />
+        <Button Content="Apply &amp; Reconnect Brain" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Click="OnApplySessionClick" />
+      </StackPanel>
+
+      <!-- 3: Microphone Priority -->
+      <StackPanel x:Name="PaneMicrophone" Visibility="Collapsed">
+        <TextBlock Text="Microphone" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6" />
+        <TextBlock Text="Used for Push-to-talk and Hands-free voice. Glider uses the highest-priority connected device in this list." Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <ListBox x:Name="MicPriorityList"
+                 Height="195"
+                 BorderBrush="{StaticResource HairlineBrush}"
+                 BorderThickness="1"
+                 Background="{StaticResource SurfaceSunkenBrush}"
+                 Padding="6"
+                 Margin="0,0,0,10" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+          <Button Content="▲ Move Up" Click="OnMicMoveUp" Padding="10,4" Margin="0,0,6,0" />
+          <Button Content="▼ Move Down" Click="OnMicMoveDown" Padding="10,4" Margin="0,0,6,0" />
+          <Button Content="Set Top Priority" Style="{StaticResource PrimaryButton}" Click="OnMicSetTop" Margin="0,0,6,0" />
+          <Button Content="↻ Refresh" Click="OnRefreshMics" Padding="10,4" />
+        </StackPanel>
+        <TextBlock x:Name="MicStatusText" FontSize="12" Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <!-- 4: API Keys -->
+      <StackPanel x:Name="PaneKeys" Visibility="Collapsed">
+        <TextBlock Text="API Keys (Windows Credential Manager)" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <TextBlock Text="Keys are stored in Windows Credential Manager and injected only into owned brain process env vars." Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <ComboBox x:Name="KeyNameCombo" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8">
+          <ComboBoxItem Content="GEMINI_API_KEY" IsSelected="True" />
+          <ComboBoxItem Content="OPENAI_API_KEY" />
+          <ComboBoxItem Content="ANTHROPIC_API_KEY" />
+          <ComboBoxItem Content="OPENROUTER_API_KEY" />
+          <ComboBoxItem Content="DEEPSEEK_API_KEY" />
+        </ComboBox>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <PasswordBox x:Name="SecretInput" Width="280" />
+          <Button Content="Save Key" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Click="OnSaveSecret" />
+        </StackPanel>
+        <TextBlock x:Name="KeyStatusText" FontSize="12" Foreground="{StaticResource Ink2Brush}" />
+      </StackPanel>
+
+      <!-- 5: Safety -->
+      <StackPanel x:Name="PaneSafety" Visibility="Collapsed">
+        <TextBlock Text="Safety" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <CheckBox x:Name="ConfirmChk" Content="Require confirmation before risky actions (timeout always denies)" IsChecked="True" Margin="0,0,0,8" Checked="OnApplySessionClick" Unchecked="OnApplySessionClick" />
+        <CheckBox x:Name="DriveConsentChk" Content="Allow Drive mode (global SendInput mouse &amp; keyboard; Esc × 2 stops)" IsChecked="False" Margin="0,0,0,12" Checked="OnApplySessionClick" Unchecked="OnApplySessionClick" />
+        <TextBlock Text="Press Esc twice within 1 second from any window to immediately stop execution and release held keys." Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <!-- 7: Shortcuts -->
+      <StackPanel x:Name="PaneShortcuts" Visibility="Collapsed">
+        <TextBlock Text="Shortcuts" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <TextBlock Text="Choose your preferred voice shortcuts for Glider." Foreground="{StaticResource Ink2Brush}" Margin="0,0,0,14" />
+
+        <Border Background="{StaticResource SurfaceSunkenBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,10">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="Push to talk" FontWeight="SemiBold" FontSize="13" />
+              <TextBlock Text="Hold to say something short" FontSize="12" Foreground="{StaticResource Ink2Brush}" />
+            </StackPanel>
+            <Button x:Name="PttCaptureButton" Grid.Column="1" Content="Ctrl+Space  ✎" Padding="12,5" Click="OnStartPttCapture" MinWidth="138" />
+          </Grid>
+        </Border>
+
+        <Border Background="{StaticResource SurfaceSunkenBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,10">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="Hands-free mode" FontWeight="SemiBold" FontSize="13" />
+              <TextBlock Text="Tap or double-tap to start and stop without holding" FontSize="12" Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button x:Name="HandsFreeCaptureButton" Grid.Column="1" Content="Double-tap RightAlt  ✎" Padding="12,5" Click="OnStartHandsFreeCapture" MinWidth="150" Margin="0,0,6,0" />
+            <Button Grid.Column="2" Content="Double Alt→" Padding="8,5" ToolTip="Set Hands-free to Double-tap RightAlt" Click="OnSetHandsFreeDoubleAlt" />
+          </Grid>
+        </Border>
+
+        <Border Background="{StaticResource SurfaceSunkenBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+          <StackPanel>
+            <TextBlock Text="• Emergency Kill Switch: Esc twice within 1 second" FontSize="12" Margin="0,0,0,4" />
+            <TextBlock Text="• Hide Menu to Pill: Esc or ✕ (double-click pill to re-center)" FontSize="12" />
+          </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal">
+          <Button Content="Reset to default" Padding="12,5" Click="OnResetShortcuts" />
+          <TextBlock x:Name="ShortcutStatusText" FontSize="12" Foreground="{StaticResource Ink2Brush}" VerticalAlignment="Center" Margin="12,0,0,0" />
+        </StackPanel>
+      </StackPanel>
+
+      <!-- 8: About -->
+      <StackPanel x:Name="PaneAbout" Visibility="Collapsed">
+        <TextBlock Text="About Glider for Windows" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,10" />
+        <TextBlock Text="Glider — Native Windows 11 C# / WPF (.NET 10 LTS) client speaking Protocol v1 with two-way HMAC ownership verification, WGC Private capture, UI Automation password masking, Background execution, and 7-state Glider companion." TextWrapping="Wrap" Foreground="{StaticResource Ink2Brush}" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

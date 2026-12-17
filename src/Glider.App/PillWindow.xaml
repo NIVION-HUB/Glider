@@ -1,0 +1,97 @@
+<Window x:Class="Glider.App.PillWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Glider Pill"
+        SizeToContent="WidthAndHeight"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        MouseLeftButtonDown="OnPillMouseLeftButtonDown">
+  <Border x:Name="CapsuleBorder"
+          Background="#F212181B"
+          BorderBrush="#33434A"
+          BorderThickness="1"
+          CornerRadius="18"
+          Padding="10,6"
+          MinHeight="36">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <!-- Teal Delta Logo + Status Dot (click opens/hides menu) -->
+      <Button x:Name="ToggleMenuButton"
+              Background="Transparent"
+              BorderThickness="0"
+              Padding="2,0"
+              Cursor="Hand"
+              ToolTip="Show or hide Glider menu"
+              Click="OnToggleMenuClick">
+        <Button.Template>
+          <ControlTemplate TargetType="Button">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0">
+              <Canvas x:Name="PillMark" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,6,0" />
+              <Ellipse x:Name="PillDot" Width="6" Height="6" Fill="#14B8A6" VerticalAlignment="Center" Margin="0,0,6,0" />
+              <ContentPresenter VerticalAlignment="Center" />
+            </StackPanel>
+          </ControlTemplate>
+        </Button.Template>
+        <TextBlock x:Name="PillLabel"
+                   Text="Glider"
+                   Foreground="#F4F8F9"
+                   FontSize="12"
+                   FontWeight="SemiBold"
+                   VerticalAlignment="Center" />
+      </Button>
+
+      <!-- Live Waveform Bars (visible when listening) -->
+      <StackPanel x:Name="WavePanel"
+                  Orientation="Horizontal"
+                  VerticalAlignment="Center"
+                  Margin="4,0,8,0"
+                  Visibility="Collapsed">
+        <Rectangle x:Name="Bar0" Width="3" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="#2DD4BF" Margin="1,0" VerticalAlignment="Center" />
+        <Rectangle x:Name="Bar1" Width="3" Height="10" RadiusX="1.5" RadiusY="1.5" Fill="#2DD4BF" Margin="1,0" VerticalAlignment="Center" />
+        <Rectangle x:Name="Bar2" Width="3" Height="14" RadiusX="1.5" RadiusY="1.5" Fill="#2DD4BF" Margin="1,0" VerticalAlignment="Center" />
+        <Rectangle x:Name="Bar3" Width="3" Height="18" RadiusX="1.5" RadiusY="1.5" Fill="#FFFFFF" Margin="1,0" VerticalAlignment="Center" />
+        <Rectangle x:Name="Bar4" Width="3" Height="14" RadiusX="1.5" RadiusY="1.5" Fill="#2DD4BF" Margin="1,0" VerticalAlignment="Center" />
+        <Rectangle x:Name="Bar5" Width="3" Height="10" RadiusX="1.5" RadiusY="1.5" Fill="#2DD4BF" Margin="1,0" VerticalAlignment="Center" />
+        <Rectangle x:Name="Bar6" Width="3" Height="6" RadiusX="1.5" RadiusY="1.5" Fill="#2DD4BF" Margin="1,0" VerticalAlignment="Center" />
+      </StackPanel>
+
+      <Border Width="1" Height="16" Background="#2A373D" Margin="2,0,6,0" />
+
+      <!-- Mic Trigger Button -->
+      <Button x:Name="PillMicButton"
+              Width="24"
+              Height="24"
+              Cursor="Hand"
+              ToolTip="Click to speak"
+              Click="OnPillMicClick">
+        <Button.Template>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="PillMicRing" Background="#1D272B" BorderBrush="#14B8A6" BorderThickness="1" CornerRadius="12">
+              <TextBlock x:Name="PillMicGlyph" Text="🎙" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#2DD4BF" />
+            </Border>
+          </ControlTemplate>
+        </Button.Template>
+      </Button>
+
+      <!-- Menu Expand/Collapse Chevron -->
+      <Button x:Name="ChevronButton"
+              Width="22"
+              Height="24"
+              Margin="4,0,0,0"
+              Cursor="Hand"
+              ToolTip="Show or hide Glider menu"
+              Click="OnToggleMenuClick">
+        <Button.Template>
+          <ControlTemplate TargetType="Button">
+            <Border Background="Transparent" CornerRadius="6">
+              <TextBlock x:Name="ChevronText" Text="▴" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#B4C2C7" />
+            </Border>
+          </ControlTemplate>
+        </Button.Template>
+      </Button>
+    </StackPanel>
+  </Border>
+</Window>

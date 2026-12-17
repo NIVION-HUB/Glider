@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+.venv/
+.env
+.scratch/
+.glider-brain/
+.glider-runs/
+__pycache__/
+*.egg-info/
+ignore/
+glider_windows_port_implementation_plan (1).md
+

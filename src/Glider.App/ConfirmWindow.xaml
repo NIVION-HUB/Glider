@@ -1,0 +1,19 @@
+<Window x:Class="Glider.App.ConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Glider Action Confirmation"
+        Width="390" SizeToContent="Height"
+        Topmost="True"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}">
+  <StackPanel Margin="20,16,20,16">
+    <TextBlock Text="Confirm Action" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+    <TextBlock x:Name="SummaryText" Margin="0,6,0,10" FontSize="13" Foreground="{StaticResource InkBrush}" TextWrapping="Wrap" />
+    <TextBlock x:Name="CountdownText" Margin="0,0,0,14" FontSize="12" Foreground="{StaticResource AmberBrush}" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button x:Name="DenyBtn" Content="Cancel" Margin="0,0,8,0" Click="OnDeny" />
+      <Button x:Name="ApproveBtn" Content="Allow Once" Style="{StaticResource PrimaryButton}" Click="OnApprove" />
+    </StackPanel>
+  </StackPanel>
+</Window>

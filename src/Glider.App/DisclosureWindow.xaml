@@ -1,0 +1,34 @@
+<Window x:Class="Glider.App.DisclosureWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Glider Privacy &amp; Service Disclosure"
+        Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}">
+  <StackPanel Margin="22,18,22,18">
+    <TextBlock Text="Before Glider captures or sends data" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+    <TextBlock Text="Review what leaves your Windows PC for this session configuration:" Margin="0,4,0,14" Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" />
+
+    <Border Background="{StaticResource SurfaceSunkenBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1" CornerRadius="10" Padding="14">
+      <StackPanel>
+        <TextBlock Text="CAPTURE SCOPE" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ink3Brush}" />
+        <TextBlock x:Name="ScopeText" Margin="0,2,0,10" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" TextWrapping="Wrap" />
+
+        <TextBlock Text="SCREEN &amp; TEXT RECIPIENTS" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ink3Brush}" />
+        <TextBlock x:Name="ScreenText" Margin="0,2,0,10" Foreground="{StaticResource InkBrush}" TextWrapping="Wrap" />
+
+        <TextBlock Text="AUDIO RECIPIENTS" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ink3Brush}" />
+        <TextBlock x:Name="AudioText" Margin="0,2,0,0" Foreground="{StaticResource InkBrush}" TextWrapping="Wrap" />
+      </StackPanel>
+    </Border>
+
+    <TextBlock Text="Password fields detected by UI Automation are withheld from element tables and redacted before frames are encoded. Pressing Esc twice immediately stops any active task."
+               Margin="0,12,0,16" FontSize="12" Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" />
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button x:Name="CancelBtn" Content="Cancel" Margin="0,0,8,0" Click="OnCancel" />
+      <Button x:Name="AllowBtn" Content="Allow &amp; Continue" Style="{StaticResource PrimaryButton}" Click="OnAllow" />
+    </StackPanel>
+  </StackPanel>
+</Window>

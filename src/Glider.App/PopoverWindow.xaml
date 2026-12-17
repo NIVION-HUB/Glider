@@ -1,0 +1,196 @@
+<Window x:Class="Glider.App.PopoverWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Glider"
+        Width="360"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        KeyDown="OnWindowKeyDown"
+        MouseLeftButtonDown="OnCardMouseLeftButtonDown">
+  <Border CornerRadius="14"
+          Background="{StaticResource SurfaceBrush}"
+          BorderBrush="{StaticResource HairlineStrongBrush}"
+          BorderThickness="1">
+    <StackPanel>
+      <!-- Header -->
+      <Grid Margin="14,12,12,8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Canvas x:Name="HeaderMark" Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,7,0" />
+        <TextBlock Grid.Column="1" Text="Glider" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource InkBrush}" />
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+          <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource AmberBrush}" Margin="0,0,5,0" />
+          <TextBlock x:Name="StatusLabel" Text="Connecting" FontSize="11" Foreground="{StaticResource Ink2Brush}" />
+        </StackPanel>
+
+        <Button Grid.Column="3" Content="⚙" Style="{StaticResource IconButton}" ToolTip="Settings" Click="OnOpenSettings" Margin="0,0,2,0" />
+        <Button Grid.Column="4" Content="✕" Style="{StaticResource IconButton}" ToolTip="Hide to pill (Esc)" Click="OnHideClick" />
+      </Grid>
+
+      <!-- Disconnect / Note Banner -->
+      <Grid x:Name="NoteBanner" Margin="14,0,14,8" Visibility="Collapsed">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="NoteText" FontSize="11" Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Content="Retry" Style="{StaticResource LinkButton}" Click="OnRetryClick" />
+      </Grid>
+
+      <!-- Sending Summary -->
+      <StackPanel Orientation="Horizontal" Margin="14,0,14,10">
+        <Ellipse Width="6" Height="6" Fill="{StaticResource BrandBrush}" Margin="0,0,6,0" />
+        <TextBlock x:Name="SendingSummary" Text="Dry-run · Starting..." FontSize="12" Foreground="{StaticResource Ink2Brush}" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+
+      <!-- Ask Input Box -->
+      <Border Background="{StaticResource SurfaceSunkenBrush}"
+              BorderBrush="{StaticResource HairlineBrush}"
+              BorderThickness="1"
+              CornerRadius="10"
+              Height="40"
+              Margin="14,0,14,6"
+              Padding="6,4">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Button x:Name="MicButton"
+                  Width="28"
+                  Height="28"
+                  Margin="0,0,6,0"
+                  Cursor="Hand"
+                  ToolTip="Click to speak or hold Ctrl+Space"
+                  Click="OnMicClick">
+            <Button.Template>
+              <ControlTemplate TargetType="Button">
+                <Border x:Name="MicRing"
+                        Background="Transparent"
+                        BorderBrush="{StaticResource BrandBrush}"
+                        BorderThickness="1.5"
+                        CornerRadius="14">
+                  <TextBlock Text="🎙" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource BrandBrush}" />
+                </Border>
+              </ControlTemplate>
+            </Button.Template>
+          </Button>
+          <TextBox x:Name="AskInput"
+                   Grid.Column="1"
+                   BorderThickness="0"
+                   Background="Transparent"
+                   VerticalContentAlignment="Center"
+                   FontSize="13"
+                   Foreground="{StaticResource InkBrush}"
+                   KeyDown="OnAskKeyDown" />
+          <Button Grid.Column="2" Content="Run" Style="{StaticResource PrimaryButton}" Height="28" Click="OnSubmitClick" />
+        </Grid>
+      </Border>
+
+      <!-- Keycap Hint -->
+      <Grid Margin="14,0,14,10">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="Hold " FontSize="11" Foreground="{StaticResource Ink2Brush}" VerticalAlignment="Center" />
+          <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource HairlineStrongBrush}" BorderThickness="1" CornerRadius="5" Padding="6,1" Margin="2,0">
+            <TextBlock x:Name="ShortcutKeycapText" Text="Ctrl+Space" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ink2Brush}" />
+          </Border>
+          <TextBlock Text=" to talk from any app" FontSize="11" Foreground="{StaticResource Ink2Brush}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="Esc × 2 stops" FontSize="11" Foreground="{StaticResource Ink3Brush}" VerticalAlignment="Center" />
+      </Grid>
+
+      <!-- 4-Mode Segment Control -->
+      <Border Background="{StaticResource SurfaceSunkenBrush}"
+              BorderBrush="{StaticResource HairlineBrush}"
+              BorderThickness="1"
+              CornerRadius="9"
+              Padding="2"
+              Margin="14,0,14,6">
+        <UniformGrid Columns="4">
+          <Button x:Name="ModeDryRun" Content="Dry-run" Click="OnModeClick" Tag="dry-run" />
+          <Button x:Name="ModeBackground" Content="Background" Click="OnModeClick" Tag="background" />
+          <Button x:Name="ModeDrive" Content="Drive" Click="OnModeClick" Tag="drive" ToolTip="Control mouse and keyboard (asks consent first; Esc × 2 stops)" />
+          <Button x:Name="ModeGuide" Content="Guide" Click="OnModeClick" Tag="guide" />
+        </UniformGrid>
+      </Border>
+      <TextBlock x:Name="ModeNoteText"
+                 Margin="14,0,14,12"
+                 FontSize="12"
+                 Foreground="{StaticResource Ink2Brush}"
+                 TextWrapping="Wrap"
+                 Text="Shows what it would do. Nothing is clicked." />
+
+      <!-- Answer Card -->
+      <StackPanel x:Name="AnswerSection" Visibility="Collapsed">
+        <Border Height="1" Background="{StaticResource HairlineBrush}" />
+        <Border Margin="14,12" Background="{StaticResource SurfaceSunkenBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
+          <StackPanel>
+            <Grid Margin="0,0,0,6">
+              <TextBlock Text="Answer" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ink3Brush}" />
+              <Button Content="Dismiss" Style="{StaticResource LinkButton}" HorizontalAlignment="Right" Click="OnDismissAnswer" />
+            </Grid>
+            <TextBox x:Name="AnswerText" IsReadOnly="True" BorderThickness="0" Background="Transparent" TextWrapping="Wrap" Foreground="{StaticResource InkBrush}" Margin="0,0,0,8" />
+            <Button Content="Copy" HorizontalAlignment="Left" Click="OnCopyAnswer" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Now Active Task -->
+      <StackPanel x:Name="TaskSection" Visibility="Collapsed">
+        <Border Height="1" Background="{StaticResource HairlineBrush}" />
+        <StackPanel Margin="14,12">
+          <TextBlock Text="Now" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ink3Brush}" Margin="0,0,0,6" />
+          <Border Background="{StaticResource SurfaceSunkenBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1" CornerRadius="10" Padding="10">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock x:Name="TaskTitle" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource InkBrush}" VerticalAlignment="Center" />
+              <TextBlock x:Name="TaskElapsed" Grid.Column="1" Text="0:00" Margin="8,0" Foreground="{StaticResource Ink2Brush}" VerticalAlignment="Center" />
+              <Button Grid.Column="2" Content="■ Stop" Padding="8,3" Click="OnStopClick" />
+            </Grid>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- Recent -->
+      <Border Height="1" Background="{StaticResource HairlineBrush}" />
+      <StackPanel Margin="14,12">
+        <Grid Margin="0,0,0,4">
+          <TextBlock Text="Recent" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Ink3Brush}" />
+          <Button Content="See all" Style="{StaticResource LinkButton}" HorizontalAlignment="Right" Click="OnOpenHistory" />
+        </Grid>
+        <TextBlock x:Name="RecentText" Text="Nothing yet. Ask for something above." FontSize="12" Foreground="{StaticResource Ink2Brush}" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <!-- Footer -->
+      <Border Height="1" Background="{StaticResource HairlineBrush}" />
+      <Grid Margin="14,9,14,10">
+        <StackPanel Orientation="Horizontal">
+          <Button Content="History" Style="{StaticResource LinkButton}" Click="OnOpenHistory" Margin="0,0,10,0" />
+          <Button Content="Settings" Style="{StaticResource LinkButton}" Click="OnOpenSettings" Margin="0,0,10,0" />
+          <Button Content="Cursor states" Style="{StaticResource LinkButton}" Click="OnOpenStates" />
+        </StackPanel>
+        <Button Content="Quit" Style="{StaticResource LinkButton}" HorizontalAlignment="Right" Click="OnQuitClick" />
+      </Grid>
+    </StackPanel>
+  </Border>
+</Window>

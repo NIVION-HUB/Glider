@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Glider.Core</RootNamespace>
+    <AssemblyName>Glider.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Glider.Protocol\Glider.Protocol.csproj" />
+  </ItemGroup>
+</Project>
